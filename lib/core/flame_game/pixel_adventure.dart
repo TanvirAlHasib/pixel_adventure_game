@@ -1,0 +1,21 @@
+import 'dart:async';
+import 'dart:ui';
+import 'package:flame/camera.dart';
+import 'package:flame/game.dart';
+import 'package:flame/particles.dart';
+import 'package:pixel_adventure/core/levels/level.dart';
+
+class PixelAdventure extends FlameGame {
+  final Level level = Level();
+  late final CameraComponent cam;
+
+  @override
+  Color backgroundColor() => Color(0XFF211F30);
+
+  @override
+  Future<void> onLoad() async {
+    cam = CameraComponent.withFixedResolution(world: level, width: 640, height: 470);
+    cam.viewfinder.anchor = Anchor.topLeft;
+    await addAll([level, cam]);
+  }
+}
