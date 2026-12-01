@@ -4,6 +4,9 @@ import 'package:pixel_adventure/core/flame_game/pixel_adventure.dart';
 
 enum CharacterStates{ idle, running }
 class Player extends SpriteAnimationGroupComponent with HasGameReference<PixelAdventure>{
+
+  Player({super.position});
+
   late final SpriteAnimation idleAnimation;
 
   @override
