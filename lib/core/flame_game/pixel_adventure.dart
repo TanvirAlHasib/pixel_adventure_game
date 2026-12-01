@@ -14,6 +14,9 @@ class PixelAdventure extends FlameGame {
 
   @override
   Future<void> onLoad() async {
+    // load all the images
+    await images.loadAllImages();
+
     cam = CameraComponent.withFixedResolution(world: level, width: 640, height: 470);
     cam.viewfinder.anchor = Anchor.topLeft;
     await addAll([level, cam]);
