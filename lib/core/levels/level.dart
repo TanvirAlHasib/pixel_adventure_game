@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flame/components.dart';
 import 'package:flame_tiled/flame_tiled.dart';
+import 'package:pixel_adventure/core/actors/player.dart';
 
 class Level extends World {
   late final TiledComponent tiledComponent;
@@ -14,5 +15,15 @@ class Level extends World {
     );
 
     await add(tiledComponent);
+    //adding player to the map
+    final spawnLocation = tiledComponent.tileMap.getLayer<ObjectGroup>("spawnLocation");
+    for(final spawnLayer in spawnLocation!.objects){
+      switch (spawnLayer.class_) {
+        case "Player":
+          add(Player(position: Vector2(spawnLayer.x, spawnLayer.y)));
+          break;
+        default:
+      }
+    }
   }
 }
