@@ -34,12 +34,12 @@ class Player extends SpriteAnimationGroupComponent with HasGameReference<PixelAd
   // control movement by keyboard
   @override
   bool onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
-    if(keysPressed.contains(LogicalKeyboardKey.arrowRight)){
-      _playerDirection = PlayerDirection.right;
+    if(keysPressed.contains(LogicalKeyboardKey.arrowLeft) && keysPressed.contains(LogicalKeyboardKey.arrowRight)){
+      _playerDirection = PlayerDirection.idle;
     } else if(keysPressed.contains(LogicalKeyboardKey.arrowLeft)){
       _playerDirection = PlayerDirection.left;
-    } else if (keysPressed.contains(LogicalKeyboardKey.arrowLeft) && keysPressed.contains(LogicalKeyboardKey.arrowRight)){
-      _playerDirection = PlayerDirection.idle;
+    } else if (keysPressed.contains(LogicalKeyboardKey.arrowRight)){
+      _playerDirection = PlayerDirection.right;
     } else {
       _playerDirection = PlayerDirection.idle;
     }
