@@ -8,7 +8,7 @@ class Player extends SpriteAnimationGroupComponent with HasGameReference<PixelAd
 
   Player({super.position, this.playerName = "Mask Dude",});
 
-  final PlayerDirection _playerDirection = PlayerDirection.idle;
+  final PlayerDirection _playerDirection = PlayerDirection.left;
   final String playerName;
   late final SpriteAnimation idleAnimation;
   late final SpriteAnimation runningAnimation;
@@ -50,7 +50,7 @@ class Player extends SpriteAnimationGroupComponent with HasGameReference<PixelAd
   void _updatePlayer(double dt) {
     double disX = 0;
     switch (_playerDirection) {
-      case PlayerDirection.right:
+      case PlayerDirection.left:
         if(isRightFaced){
           flipHorizontallyAroundCenter();
           isRightFaced = false;
@@ -58,7 +58,7 @@ class Player extends SpriteAnimationGroupComponent with HasGameReference<PixelAd
         current = CharacterStates.running;
         disX -= (speed) * dt;
         break;
-      case PlayerDirection.left:
+      case PlayerDirection.right:
         if(!isRightFaced){
           flipHorizontallyAroundCenter();
           isRightFaced = true;
