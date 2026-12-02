@@ -3,13 +3,17 @@ import 'package:flame/components.dart';
 import 'package:pixel_adventure/core/flame_game/pixel_adventure.dart';
 
 enum CharacterStates{ idle, running }
-class Player extends SpriteAnimationGroupComponent with HasGameReference<PixelAdventure>{
+enum PlayerDirection{idle, right, left}
+class Player extends SpriteAnimationGroupComponent with HasGameReference<PixelAdventure>, KeyboardHandler{
 
   Player({super.position, this.playerName = "Mask Dude",});
 
+  final PlayerDirection _playerDirection = PlayerDirection.idle;
   final String playerName;
   late final SpriteAnimation idleAnimation;
   late final SpriteAnimation runningAnimation;
+  final double speed = 60;
+  bool isRightFaced = true;
 
   @override
   Future<void> onLoad() async {
@@ -26,6 +30,13 @@ class Player extends SpriteAnimationGroupComponent with HasGameReference<PixelAd
     current = CharacterStates.running;
   }
 
+  // updating the game in  every frames
+  @override
+  void update(double dt) {
+    _updatePlayer(dt);
+    super.update(dt);
+  }
+
   // load the animations of character
   Future<SpriteAnimation> _loadAnimations({required String animationName, required int amount, required double stepTime}) async{
     return SpriteAnimation.fromFrameData(game.images.fromCache("Main Characters/$playerName/$animationName.png"), SpriteAnimationData.sequenced(
@@ -33,5 +44,33 @@ class Player extends SpriteAnimationGroupComponent with HasGameReference<PixelAd
       stepTime: stepTime,
       textureSize: Vector2.all(32)
     ));
+  }
+
+  // update player movement
+  void _updatePlayer(double dt) {
+    double disX = 0;
+    switch (_playerDirection) {
+      case PlayerDirection.right:
+        if(isRightFaced){
+          flipHorizontallyAroundCenter();
+          isRightFaced = false;
+        }
+        current = CharacterStates.running;
+        disX -= (speed) * dt;
+        break;
+      case PlayerDirection.left:
+        if(!isRightFaced){
+          flipHorizontallyAroundCenter();
+          isRightFaced = true;
+        }
+        current = CharacterStates.running;
+        disX += (speed) * dt;
+        break;
+      default:
+        current = CharacterStates.idle;
+        break;
+    }
+
+    position += Vector2(disX, 0);
   }
 }
