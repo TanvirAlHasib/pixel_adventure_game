@@ -5,28 +5,33 @@ import 'package:pixel_adventure/core/flame_game/pixel_adventure.dart';
 enum CharacterStates{ idle, running }
 class Player extends SpriteAnimationGroupComponent with HasGameReference<PixelAdventure>{
 
-  Player({super.position});
+  Player({super.position, this.playerName = "Mask Dude",});
 
+  final String playerName;
   late final SpriteAnimation idleAnimation;
+  late final SpriteAnimation runningAnimation;
 
   @override
-  FutureOr<void> onLoad() {
-    _loadAnimations();
-  }
+  Future<void> onLoad() async {
 
-  // load the animations of character
-  void _loadAnimations() async{
-    idleAnimation = SpriteAnimation.fromFrameData(game.images.fromCache("Main Characters/Mask Dude/Idle (32x32).png"), SpriteAnimationData.sequenced(
-      amount: 11,
-      stepTime: 0.05,
-      textureSize: Vector2.all(32)
-    ));
+    idleAnimation = await _loadAnimations(animationName: "Idle (32x32)", amount: 11, stepTime: 0.05);
+    runningAnimation = await _loadAnimations(animationName: "Run (32x32)", amount: 11, stepTime: 0.05);
 
     // list of all animations
     animations = {
-      CharacterStates.idle: idleAnimation
+      CharacterStates.idle: idleAnimation,
+      CharacterStates.running: runningAnimation
     };
     // set the current animations
-    current = CharacterStates.idle;
+    current = CharacterStates.running;
+  }
+
+  // load the animations of character
+  Future<SpriteAnimation> _loadAnimations({required String animationName, required int amount, required double stepTime}) async{
+    return SpriteAnimation.fromFrameData(game.images.fromCache("Main Characters/$playerName/$animationName.png"), SpriteAnimationData.sequenced(
+      amount: amount,
+      stepTime: stepTime,
+      textureSize: Vector2.all(32)
+    ));
   }
 }
