@@ -1,11 +1,12 @@
 import 'dart:async';
 import 'dart:ui';
 import 'package:flame/camera.dart';
+import 'package:flame/events.dart';
 import 'package:flame/game.dart';
 import 'package:flame/particles.dart';
 import 'package:pixel_adventure/core/levels/level.dart';
 
-class PixelAdventure extends FlameGame {
+class PixelAdventure extends FlameGame with HasKeyboardHandlerComponents{
   final Level level = Level();
   late final CameraComponent cam;
 

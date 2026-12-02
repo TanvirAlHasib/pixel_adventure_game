@@ -1,14 +1,15 @@
 import 'dart:async';
 import 'package:flame/components.dart';
+import 'package:flutter/src/services/hardware_keyboard.dart';
 import 'package:pixel_adventure/core/flame_game/pixel_adventure.dart';
 
 enum CharacterStates{ idle, running }
 enum PlayerDirection{idle, right, left}
 class Player extends SpriteAnimationGroupComponent with HasGameReference<PixelAdventure>, KeyboardHandler{
 
-  Player({super.position, this.playerName = "Mask Dude",});
+  Player({super.position, this.playerName = "Virtual Guy",});
 
-  final PlayerDirection _playerDirection = PlayerDirection.left;
+  PlayerDirection _playerDirection = PlayerDirection.idle;
   final String playerName;
   late final SpriteAnimation idleAnimation;
   late final SpriteAnimation runningAnimation;
@@ -28,6 +29,21 @@ class Player extends SpriteAnimationGroupComponent with HasGameReference<PixelAd
     };
     // set the current animations
     current = CharacterStates.running;
+  }
+
+  // control movement by keyboard
+  @override
+  bool onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
+    if(keysPressed.contains(LogicalKeyboardKey.arrowRight)){
+      _playerDirection = PlayerDirection.right;
+    } else if(keysPressed.contains(LogicalKeyboardKey.arrowLeft)){
+      _playerDirection = PlayerDirection.left;
+    } else if (keysPressed.contains(LogicalKeyboardKey.arrowLeft) && keysPressed.contains(LogicalKeyboardKey.arrowRight)){
+      _playerDirection = PlayerDirection.idle;
+    } else {
+      _playerDirection = PlayerDirection.idle;
+    }
+    return super.onKeyEvent(event, keysPressed);
   }
 
   // updating the game in  every frames
